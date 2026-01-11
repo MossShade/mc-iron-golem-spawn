@@ -16,6 +16,7 @@ public class KeyHandler {
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (GolemSpawnCheckerClient.getScanKey().wasPressed()) {
+                System.out.println("Got Scan Press");
                 scanForGolemSpawns();
             } else if (GolemSpawnCheckerClient.getClearKey().wasPressed()) {
                 SpawnPositionTracker.clearSpawnPositions();

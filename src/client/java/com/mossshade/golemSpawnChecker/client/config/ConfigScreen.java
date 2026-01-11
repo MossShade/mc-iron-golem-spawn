@@ -12,6 +12,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.CyclingButtonWidget;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
@@ -29,7 +30,7 @@ public class ConfigScreen extends Screen {
     private final Boolean calculateHitbox;
 
     public ConfigScreen(Screen parent) {
-        super(Text.translatable(Constants.CATEGORY));
+        super(Text.translatable(Constants.CATEGORY.toString()));
         this.parent = parent;
 
         this.scanKey = GolemSpawnCheckerClient.getScanKey();
@@ -120,16 +121,16 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
         return switch (listeningForKey) {
-            case Constants.SCAN_KEY -> this.setKey(scanKey, keyCode, scanCode);
-            case Constants.CLEAR_KEY -> this.setKey(clearKey, keyCode, scanCode);
-            default -> super.keyPressed(keyCode, scanCode, modifiers);
+            case Constants.SCAN_KEY -> this.setKey(scanKey, input);
+            case Constants.CLEAR_KEY -> this.setKey(clearKey, input);
+            default -> super.keyPressed(input);
         };
     }
 
-    private boolean setKey(final KeyBinding key, int keyCode, int scanCode) {
-        key.setBoundKey(InputUtil.fromKeyCode(keyCode, scanCode));
+    private boolean setKey(final KeyBinding key, KeyInput input) {
+        key.setBoundKey(InputUtil.fromKeyCode(input));
         MinecraftClient.getInstance().options.write();
 
         listeningForKey = "";

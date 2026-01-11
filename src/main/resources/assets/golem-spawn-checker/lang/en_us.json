@@ -1,6 +1,6 @@
 {
   "key": "keybinding",
-  "category.golemspawnchecker": "Iron Golem Spawn Checker",
+  "key.category.golemspawnchecker.golemspawnchecker": "Iron Golem Spawn Checker",
   "key.golemspawnchecker.scan": "Display spawn locations",
   "key.golemspawnchecker.clear": "Hide spawn overlay",
   "cycling-button.golemspawnchecker.hitbox": "Calculate with mob hitbox",
